@@ -1,0 +1,15 @@
+name: 데이터 검사
+
+on:
+  pull_request:               # Pull request가 생기거나 바뀔 때
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: 결측치 검사
+        run: python3 check.py
