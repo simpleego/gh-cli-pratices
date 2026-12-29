@@ -1,0 +1,20 @@
+name: 인사하기
+
+on:
+  workflow_dispatch:
+    inputs:                   # 실행할 때 받을 값
+      user:
+        description: "인사할 이름"
+        default: "학생"
+
+permissions:
+  contents: read
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 인사하기
+        run: echo "안녕하세요, ${USER_NAME}님!"
+        env:
+          USER_NAME: ${{ inputs.user }}
